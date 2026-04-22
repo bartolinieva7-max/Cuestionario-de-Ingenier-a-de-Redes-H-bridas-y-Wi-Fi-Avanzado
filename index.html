@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Cuestionario: Ingeniería de Redes Híbridas y Wi‑Fi Avanzado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f0ff 0%, #f0e6ff 50%, #ffe0f0 100%);
+            font-family: 'Segoe UI', 'Roboto', 'Poppins', system-ui, sans-serif;
+            padding: 1rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quiz-wrapper {
+            max-width: 780px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffffdd;
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 1.2rem;
+            border-bottom: 4px solid #3a86ff;
+            padding-bottom: 0.7rem;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #1e6f9f, #e67e22);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.2px;
+        }
+
+        .sub {
+            color: #e67e22;
+            font-size: 0.85rem;
+            margin-top: 0.2rem;
+            font-weight: 600;
+        }
+
+        .progress-area {
+            background: #e6e0f0;
+            border-radius: 2rem;
+            padding: 0.5rem 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: #1a4a6e;
+            font-weight: 700;
+        }
+
+        .question-counter {
+            font-weight: 800;
+            background: #ffcc88;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            color: #5a3a1a;
+        }
+
+        .score-badge {
+            background: #88ccaa;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #1a4a2e;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            padding: 1.3rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            border-left: 8px solid #3a86ff;
+            border-right: 1px solid #d0e0f0;
+        }
+
+        .question-text {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #2c3e66;
+            margin-bottom: 1.2rem;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.6rem 0.8rem;
+            border-radius: 1rem;
+            background: #fefaf5;
+            border: 2px solid #e0d0c0;
+            transition: all 0.15s;
+        }
+
+        .option:hover {
+            background: #fff4e6;
+            border-color: #e6b87e;
+            transform: scale(1.01);
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 1.2rem;
+            height: 1.2rem;
+            border: 2px solid #e67e22;
+            border-radius: 50%;
+            margin-top: 0.1rem;
+            cursor: pointer;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #e67e22;
+            border-color: #e67e22;
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+        .option label {
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            cursor: pointer;
+            color: #2c3e66;
+            font-weight: 600;
+        }
+
+        .feedback {
+            margin-top: 0.8rem;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            font-size: 0.85rem;
+            background: #fef7e8;
+            border-left: 5px solid;
+            line-height: 1.4;
+            color: #2c3e50;
+        }
+
+        .feedback.correct {
+            border-left-color: #44aa66;
+            background: #e0ffe8;
+        }
+
+        .feedback.incorrect {
+            border-left-color: #ff6666;
+            background: #ffe6e6;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            border: none;
+            background: #ddd0c0;
+            color: #4a3a2a;
+            font-weight: 800;
+            padding: 0.6rem 1.3rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: #3a86ff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2a6ad0;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #e67e22;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #d46a10;
+        }
+
+        .btn-reset {
+            background: #cc6644;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background: #aa4422;
+        }
+
+        .results-area {
+            margin-top: 1.5rem;
+            background: #fff2e0;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 2px solid #ffaa33;
+            display: none;
+        }
+
+        .results-area h3 {
+            color: #cc5500;
+            margin-bottom: 0.5rem;
+        }
+
+        .result-summary {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-weight: bold;
+            color: #1f4a2e;
+        }
+
+        .result-detail {
+            max-height: 260px;
+            overflow-y: auto;
+            font-size: 0.8rem;
+        }
+
+        .result-item {
+            padding: 0.4rem;
+            border-bottom: 1px solid #ffd9a0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.7rem;
+            margin-top: 1.2rem;
+            color: #aa8855;
+        }
+
+        @media (max-width: 550px) {
+            .quiz-wrapper {
+                padding: 1rem;
+            }
+            .question-text {
+                font-size: 0.98rem;
+            }
+            .option label {
+                font-size: 0.88rem;
+            }
+            .btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-wrapper">
+    <div class="header">
+        <h1>📡 Redes Híbridas y Wi‑Fi Avanzado</h1>
+        <div class="sub">Ingeniería de espectro, backhaul, Wi‑Fi 6/7 y diagnóstico</div>
+    </div>
+
+    <div class="progress-area">
+        <span class="question-counter" id="questionCounter">Pregunta 1 / 20</span>
+        <span class="score-badge" id="liveScore">✅ Aciertos: 0</span>
+    </div>
+
+    <div id="questionContainer"></div>
+
+    <div class="nav-buttons">
+        <button id="prevBtn" class="btn btn-secondary">◀ Anterior</button>
+        <button id="nextBtn" class="btn btn-primary">Siguiente ▶</button>
+        <button id="resetBtn" class="btn btn-reset">⟳ Reiniciar</button>
+    </div>
+
+    <div id="resultsPanel" class="results-area"></div>
+    <footer>📌 Selecciona una opción → retroalimentación inmediata. Al finalizar, revisa tu puntuación.</footer>
+</div>
+
+<script>
+    // ==================== DATOS DEL CUESTIONARIO (20 preguntas) ====================
+    const questionsData = [
+        { text: "Un usuario con una acometida de fibra óptica de 1 Gbps reporta que su experiencia de navegación promedia los 80 Mbps. Tras descartar fallos en el ISP, ¿cuál es el diagnóstico técnico más probable según la arquitectura de 'El Último Salto'?",
+          options: ["Degradación de la señal por el uso de cables Cat5e en el tramo final.", "Colapso del medio inalámbrico compartido que actúa como cuello de botella.", "Saturación de la tabla de enrutamiento en el switch core central.", "Interferencia por refracción moderada en superficies de vidrio cercanas al router."],
+          correct: "b",
+          explanation: "Correcta (b): Las fuentes indican que el medio inalámbrico compartido suele degradar la experiencia a promedios de 50-100 Mbps, incluso con fibra de 1 Gbps hasta la puerta."
+        },
+        { text: "En una oficina con paredes de hormigón armado, un Access Point (AP) está separado de la estación de trabajo por dos muros. Si la señal de origen es de -30 dBm, ¿cuál sería la pérdida estimada y el impacto en el rendimiento?",
+          options: ["Pérdida de 12 dB; degradación leve de la tasa de transferencia.", "Pérdida de 20 dB; la señal se mantiene estable por encima del umbral crítico.", "Pérdida de 30-40 dB; destrucción casi total del rendimiento antes de llegar al dispositivo.", "Pérdida de 5 dB; el hormigón solo genera refracción, no atenuación crítica."],
+          correct: "c",
+          explanation: "Correcta (c): El hormigón es barrera crítica (10-20 dB por pared); dos paredes acumulan 30-40 dB, destruyendo el rendimiento."
+        },
+        { text: "¿Por qué el aire se considera un medio de transmisión 'half-duplex' en entornos urbanos densos?",
+          options: ["Porque permite la transmisión y recepción simultánea solo si se usa Wi-Fi 7.", "Debido a que los dispositivos deben 'escuchar' el medio y esperar si otro está transmitiendo para evitar colisiones.", "Porque la modulación OFDMA divide el canal en subcanales que solo funcionan en una dirección.", "Debido a que el espectro de 2.4 GHz está limitado a solo 3 canales no solapados."],
+          correct: "b",
+          explanation: "Correcta (b): El aire es half-duplex porque los dispositivos compiten y deben esperar para evitar colisiones (escucha activa)."
+        },
+        { text: "Al comparar Wi-Fi 5 (802.11ac) con Wi-Fi 6 (802.11ax) en un entorno con 50 dispositivos IoT, ¿cuál es la ventaja técnica clave para la estabilidad de la red?",
+          options: ["El incremento de la velocidad teórica bruta en la banda de 5 GHz.", "La capacidad de orquestación en entornos saturados mediante una mejor gestión de la densidad.", "La eliminación completa de la atenuación por materiales físicos.", "El uso exclusivo de la banda de 6 GHz para dispositivos de baja potencia."],
+          correct: "b",
+          explanation: "Correcta (b): Wi-Fi 6 prioriza eficiencia y orquestación en alta densidad, no solo velocidad bruta como Wi-Fi 5."
+        },
+        { text: "¿Cómo redefine OFDMA la transmisión de paquetes de datos en comparación con el Wi-Fi legado?",
+          options: ["Aumenta el tamaño del paquete individual para transportar más datos por viaje.", "Elimina el viaje individual por paquete, subdividiendo el canal para entregas simultáneas a múltiples dispositivos.", "Utiliza múltiples antenas para enviar el mismo paquete por diferentes rutas físicas.", "Cifra cada subcanal para evitar que los dispositivos 'escuchen' el medio compartido."],
+          correct: "b",
+          explanation: "Correcta (b): OFDMA divide el espectro en subcanales para transmisiones paralelas sin colisiones."
+        },
+        { text: "Se requiere conectar sensores IoT en un almacén con alta interferencia de microondas y dispositivos Bluetooth. ¿Qué banda y estrategia de gestión de espectro es la más adecuada?",
+          options: ["5 GHz, debido a que tiene una penetración media y mayor cantidad de canales.", "6 GHz, para aprovechar la saturación nula y la autopista vacía.", "2.4 GHz, a pesar de la saturación crítica, por su alta capacidad de penetración.", "Cableado Cat6a, ya que ninguna banda inalámbrica es viable en presencia de microondas."],
+          correct: "c",
+          explanation: "Correcta (c): 2.4 GHz tiene alta penetración, aunque saturada, es adecuada para sensores IoT."
+        },
+        { text: "Un administrador de red instala repetidores inalámbricos para ampliar la cobertura. ¿Qué fenómeno técnico explicaría una caída del 50% en el ancho de banda disponible en los nodos extendidos?",
+          options: ["Atenuación exponencial al atravesar materiales de Durlock.", "Pérdida de capacidad por el uso del mismo canal de radio para recibir y transmitir simultáneamente.", "Incompatibilidad entre el estándar Wi-Fi 6 del router y el repetidor inalámbrico.", "Limitación física del cable de cobre que alimenta al repetidor."],
+          correct: "b",
+          explanation: "Correcta (b): El repetidor usa el mismo canal para backhaul y servicio, cortando el ancho de banda a la mitad."
+        },
+        { text: "En el 'Blueprint de la Red Híbrida', ¿cuál es la función crítica del Switch Core Central de 10 Gbps?",
+          options: ["Convertir la señal de radiofrecuencia en pulsos de luz para la fibra óptica.", "Distribuir datos de alta velocidad de forma cableada hacia los Access Points para mantener la integridad del backhaul.", "Actuar como un repetidor inalámbrico de alta potencia para evitar el uso de cables Cat6a.", "Gestionar exclusivamente la banda de 2.4 GHz para los dispositivos móviles de la red."],
+          correct: "b",
+          explanation: "Correcta (b): El switch central distribuye datos cableados a los APs, sosteniendo la demanda sin degradación."
+        },
+        { text: "¿Cuál es la principal restricción física de la banda de 6 GHz (Wi-Fi 6E/7) que debe considerarse en el diseño de una planta de oficinas?",
+          options: ["Su alta vulnerabilidad a interferencias de hornos de microondas.", "Su baja capacidad de penetración, requiriendo prácticamente línea de visión entre el AP y el dispositivo.", "La limitación de solo poseer 3 canales no solapados disponibles.", "La latencia ultra-alta generada por la modulación OFDMA activa."],
+          correct: "b",
+          explanation: "Correcta (b): La banda de 6 GHz tiene baja penetración y requiere línea de visión."
+        },
+        { text: "Si un Access Point debe irradiar 1 Gbps de forma inalámbrica, ¿cuál es el requisito indispensable de su infraestructura de soporte según los principios de simetría?",
+          options: ["Estar configurado exclusivamente en la banda de 2.4 GHz para maximizar el alcance.", "Estar alimentado por un backhaul cableado capaz de sostener esa demanda (ej. Cat6a).", "Utilizar materiales reflectantes como el vidrio para dispersar la señal.", "Configurar el intervalo de 'espera activa' al mínimo posible en el software."],
+          correct: "b",
+          explanation: "Correcta (b): La velocidad inalámbrica nunca superará a su backhaul cableado; se requiere Cat6a o superior."
+        },
+        { text: "¿Qué característica de Wi-Fi 7 permite reducir drásticamente la latencia en comparación con generaciones anteriores?",
+          options: ["El aumento de la pérdida por atenuación en materiales de madera.", "La implementación de Multi-Link Operation (MLO).", "La exclusividad de uso para dispositivos legados en la banda de 5 GHz.", "La eliminación de la necesidad de un Switch Core central en la red."],
+          correct: "b",
+          explanation: "Correcta (b): Wi-Fi 7 introduce Multi-Link Operation (MLO) y latencia ultra-baja."
+        },
+        { text: "En un diagnóstico de espectro, se detectan 30 redes Wi-Fi solapadas en un radio de 50 metros. ¿Qué paso del 'Colapso del Medio Compartido' provoca el aumento inmediato de la latencia?",
+          options: ["El paso de Competencia, donde los dispositivos negocian la velocidad de la fibra.", "El paso de Colisión, que ocurre cuando dos dispositivos transmiten exactamente al mismo tiempo.", "El paso de Espera Activa, donde los dispositivos deben 'escuchar' y aguardar antes de transmitir.", "El paso de Atenuación, donde la señal rebota en las paredes de hormigón armado."],
+          correct: "c",
+          explanation: "Correcta (c): La latencia se multiplica en la Espera Activa, al tener que esperar que el medio esté libre."
+        },
+        { text: "Se desea diseñar una red sin latencia para una laptop de alta gama utilizada para streaming 4K. Según el Blueprint, ¿cuál es la configuración óptima?",
+          options: ["Conexión a la banda de 2.4 GHz para asegurar estabilidad tras muros de carga.", "Uso de un repetidor inalámbrico en el mismo salón para potenciar la señal de 5 GHz.", "Conexión a un AP distribuido en la banda de 6 GHz con backhaul cableado Cat6a.", "Reducción de la velocidad del ISP a 100 Mbps para evitar el cuello de botella del aire."],
+          correct: "c",
+          explanation: "Correcta (c): AP en banda de 6 GHz con backhaul cableado elimina congestión y latencia."
+        },
+        { text: "¿Cuál es el impacto técnico de una pared de Pladur/Durlock en la señal Wi-Fi?",
+          options: ["Una pérdida de 10-20 dB que reduce la señal a la mitad.", "Una pérdida moderada de 4-6 dB, considerada una atenuación estándar.", "Una pérdida mínima de 2-4 dB similar a la de una puerta de madera.", "Un aumento de la latencia por refracción electromagnética severa."],
+          correct: "b",
+          explanation: "Correcta (b): El Durlock/Pladur produce atenuación estándar de 4-6 dB."
+        },
+        { text: "¿Por qué el marketing de 'routers más potentes' es a menudo un diagnóstico incorrecto para redes lentas?",
+          options: ["Porque los routers potentes no pueden emitir en la banda de 5 GHz.", "Porque el cuello de botella no es la falta de potencia o velocidad, sino la gestión deficiente del aire compartido.", "Porque la fibra óptica siempre compensa cualquier deficiencia del hardware local.", "Porque los routers modernos ya no utilizan la física de radiofrecuencia."],
+          correct: "b",
+          explanation: "Correcta (b): El problema real es la gestión del aire compartido, no la potencia bruta del router."
+        },
+        { text: "¿Qué ventaja ofrece la banda de 6 GHz en términos de canales no solapados respecto a la de 2.4 GHz?",
+          options: ["Ofrece 3 canales frente a los 14 de la banda de 2.4 GHz.", "Ofrece 14 nuevos canales de 160 MHz, eliminando la interferencia de dispositivos antiguos.", "Ambos tienen la misma cantidad de canales, pero la de 6 GHz es más rápida.", "La banda de 6 GHz no utiliza canales, sino una autopista de datos continua."],
+          correct: "b",
+          explanation: "Correcta (b): 6 GHz proporciona 14 canales de 160 MHz sin interferencia de dispositivos legados."
+        },
+        { text: "En la arquitectura híbrida, ¿qué componente se encarga de que los APs emitan 'ondas limpias' sin saturación física?",
+          options: ["El router del ISP configurado en modo bridge.", "El cableado Cat6a que corre por techos hacia los cuartos.", "La banda de 2.4 GHz cuando se activa el modo de alta densidad.", "Los dispositivos IoT al entrar en modo de 'espera activa'."],
+          correct: "b",
+          explanation: "Correcta (b): El backhaul cableado Cat6a alimentando APs en techo permite ondas limpias sin saturación."
+        },
+        { text: "¿Qué sucede con la integridad de la conexión en un sistema con 'Simetría de Backhaul Cableado'?",
+          options: ["Se pierde el 50% de la capacidad debido a la conversión de señal.", "Se mantiene la integridad estructural de la conexión desde el core hasta el dispositivo final (100% de capacidad).", "El ancho de banda se limita a 50-100 Mbps para coincidir con la experiencia inalámbrica promedio.", "La latencia aumenta debido al procesamiento adicional del switch central."],
+          correct: "b",
+          explanation: "Correcta (b): El backhaul cableado mantiene 100% de capacidad desde el core hasta el dispositivo final."
+        },
+        { text: "¿Cuál es la 'verdadera métrica de éxito' en las redes modernas según el salto generacional?",
+          options: ["La velocidad teórica máxima alcanzada en condiciones de laboratorio.", "El número de antenas externas visibles en el router principal.", "La capacidad de orquestación en entornos saturados.", "La reducción del costo de instalación de fibra óptica hasta el hogar."],
+          correct: "c",
+          explanation: "Correcta (c): La métrica clave es la capacidad de orquestación en entornos saturados, no solo velocidad bruta."
+        },
+        { text: "Un dispositivo Wi-Fi 6 utiliza 'Target Wake Time' (TWT). ¿Cuál es el objetivo primordial de esta función?",
+          options: ["Aumentar la potencia de transmisión para atravesar paredes de hormigón.", "Reducir el consumo energético al programar cuándo el dispositivo debe despertar para transmitir.", "Forzar al dispositivo a conectarse siempre a la banda de 6 GHz.", "Eliminar por completo el uso de OFDMA para simplificar la conexión."],
+          correct: "b",
+          explanation: "Correcta (b): TWT reduce el consumo energético programando los ciclos de activación del dispositivo."
+        }
+    ];
+
+    let userAnswers = new Array(20).fill(null);
+    let currentIndex = 0;
+
+    const questionContainer = document.getElementById('questionContainer');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const questionCounterSpan = document.getElementById('questionCounter');
+    const liveScoreSpan = document.getElementById('liveScore');
+    const resultsPanel = document.getElementById('resultsPanel');
+
+    function updateLiveScore() {
+        let correctCount = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            if (userAnswers[i] && userAnswers[i] === questionsData[i].correct) correctCount++;
+        }
+        liveScoreSpan.textContent = `✅ Aciertos: ${correctCount} / 20`;
+        return correctCount;
+    }
+
+    function saveAnswer(selectedLetter) {
+        userAnswers[currentIndex] = selectedLetter;
+        updateLiveScore();
+        renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+        const q = questionsData[currentIndex];
+        const selected = userAnswers[currentIndex];
+        const letters = ['a', 'b', 'c', 'd'];
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const letter = letters[idx];
+            const isChecked = (selected === letter);
+            optionsHtml += `
+                <div class="option" data-letter="${letter}">
+                    <input type="radio" name="question" value="${letter}" id="opt_${letter}" ${isChecked ? 'checked' : ''}>
+                    <label for="opt_${letter}"><strong>${letter.toUpperCase()})</strong> ${opt}</label>
+                </div>
+            `;
+        });
+
+        let feedbackHtml = '';
+        if (selected) {
+            const isCorrect = (selected === q.correct);
+            const correctLetter = q.correct;
+            const correctText = q.options[letters.indexOf(correctLetter)];
+            const explanation = q.explanation;
+            if (isCorrect) {
+                feedbackHtml = `<div class="feedback correct">✅ <strong>¡Correcto!</strong> ${explanation}</div>`;
+            } else {
+                feedbackHtml = `<div class="feedback incorrect">❌ <strong>Incorrecto.</strong> La respuesta correcta es ${correctLetter.toUpperCase()}) ${correctText}.<br>${explanation}</div>`;
+            }
+        } else {
+            feedbackHtml = `<div class="feedback" style="border-left-color:#ffcc88; background:#fff5e6;">⚡ Selecciona una opción para ver la retroalimentación.</div>`;
+        }
+
+        const html = `
+            <div class="question-card">
+                <div class="question-text">${q.text}</div>
+                <div class="options" id="optionsContainer">
+                    ${optionsHtml}
+                </div>
+                ${feedbackHtml}
+            </div>
+        `;
+        questionContainer.innerHTML = html;
+
+        // Event listeners
+        const optionDivs = document.querySelectorAll('.option');
+        optionDivs.forEach(div => {
+            const radio = div.querySelector('input[type="radio"]');
+            const letter = div.getAttribute('data-letter');
+            if (radio) {
+                radio.addEventListener('change', () => {
+                    if (radio.checked) saveAnswer(letter);
+                });
+            }
+            div.addEventListener('click', (e) => {
+                if (e.target.tagName !== 'INPUT') {
+                    const radioInside = div.querySelector('input');
+                    if (radioInside && !radioInside.checked) {
+                        radioInside.checked = true;
+                        saveAnswer(letter);
+                    }
+                }
+            });
+        });
+
+        questionCounterSpan.textContent = `Pregunta ${currentIndex+1} / 20`;
+    }
+
+    function showFinalResults() {
+        let correctCount = 0;
+        let detailsHtml = '';
+        for (let i = 0; i < questionsData.length; i++) {
+            const q = questionsData[i];
+            const userAns = userAnswers[i];
+            const isCorrect = (userAns === q.correct);
+            if (isCorrect) correctCount++;
+            const statusIcon = isCorrect ? '✅' : '❌';
+            const userShow = userAns ? userAns.toUpperCase() : '—';
+            const correctShow = q.correct.toUpperCase();
+            detailsHtml += `
+                <div class="result-item">
+                    <span style="min-width: 30px;">${statusIcon}</span>
+                    <span><strong>Pregunta ${i+1}</strong> (Tu respuesta: ${userShow} / Correcta: ${correctShow})</span>
+                </div>
+            `;
+        }
+        const percent = Math.round((correctCount / 20) * 100);
+        resultsPanel.innerHTML = `
+            <h3>📊 Resultado final</h3>
+            <div class="result-summary">🎯 Aciertos: ${correctCount} de 20 (${percent}%)</div>
+            <div class="result-detail">${detailsHtml}</div>
+            <button id="closeResultsBtn" class="btn btn-secondary" style="margin-top: 10px; width:100%;">✖ Cerrar resumen</button>
+        `;
+        resultsPanel.style.display = 'block';
+        document.getElementById('closeResultsBtn')?.addEventListener('click', () => {
+            resultsPanel.style.display = 'none';
+        });
+        alert(`📊 Cuestionario completado.\nAciertos: ${correctCount} de 20 (${percent}%)\nRevisa el resumen detallado en pantalla.`);
+    }
+
+    function nextQuestion() {
+        if (currentIndex < 19) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                if (confirm(`Aún tienes ${unanswered} pregunta(s) sin responder. ¿Deseas finalizar de todas formas? Las no respondidas se contarán como incorrectas.`)) {
+                    showFinalResults();
+                }
+            } else {
+                showFinalResults();
+            }
+        }
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        } else {
+            alert("Ya estás en la primera pregunta.");
+        }
+    }
+
+    function resetQuiz() {
+        if (confirm("¿Reiniciar todo el cuestionario? Se perderán todas las respuestas.")) {
+            userAnswers = new Array(20).fill(null);
+            currentIndex = 0;
+            resultsPanel.style.display = 'none';
+            updateLiveScore();
+            renderCurrentQuestion();
+        }
+    }
+
+    prevBtn.addEventListener('click', prevQuestion);
+    nextBtn.addEventListener('click', nextQuestion);
+    resetBtn.addEventListener('click', resetQuiz);
+
+    renderCurrentQuestion();
+    updateLiveScore();
+</script>
+</body>
+</html>
